@@ -1,0 +1,19 @@
+# 全局空格：开始 / 结束。Rerun 保持原生窗口；转换期间暂不接受下一轮。
+enabled: true
+output_root: "~"                # 默认用户主目录，每次采集创建结束时间命名的文件夹
+converter_python: auto          # 优先项目根 .venv-lerobot，再兼容包内环境和 ~/miniconda3/envs/py312
+target_fps: 15
+task: "Perform a bimanual handheld manipulation demonstration."
+derive_actions: true            # 左右手各 6 维相邻帧运动；无开合宽度占位
+min_frames: 16                  # 导出的训练样本数下限
+image_tolerance_ms: 40
+max_pose_gap_ms: 100
+max_camera_skew_ms: 50
+fresh_seconds: 1.0
+drain_seconds: 2.0              # 停止后等待对应图像的在途位姿
+min_free_gb: 5.0
+chunk_frames: 64                # 无损 RGB 分块，避免大量小文件
+video_crf: 18                   # LeRobot MP4：libx264/yuv420p；raw 中保留无损 RGB
+hotkey_backend: auto            # X11 或 Wayland portal；disabled 仅用于离线检查
+max_translation_step_m: 0.15
+max_rotation_step_rad: 0.785398

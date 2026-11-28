@@ -1,0 +1,11 @@
+# 仅用于启动面板。路径相对于本文件；相机选择在所有设备就绪后记住。
+binary: ../ORB_SLAM3-Cyperstereo/build/cyperstereo_online
+vocabulary: ../ORB_SLAM3-Cyperstereo/Vocabulary/ORBvoc.txt
+calibration_dir: ../camera_parameters
+cwd: ..
+remembered: last_selection.json
+rerun_binary: rerun
+ready_seconds: 1.0
+ready_pose_count: 10
+fresh_seconds: 1.0
+initialization_notice_seconds: 90.0

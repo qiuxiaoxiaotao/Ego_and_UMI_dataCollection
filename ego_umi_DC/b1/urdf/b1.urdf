@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="b1">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.135255178470431 0.000123840801993805 -0.00584922786677263"
+        rpy="0 0 0" />
+      <mass
+        value="0.608578181437673" />
+      <inertia
+        ixx="0.000730428028244952"
+        ixy="-7.84274066698877E-07"
+        ixz="5.88225869986369E-06"
+        iyy="0.000276266563446396"
+        iyz="6.775806733363E-07"
+        izz="0.000524242973803885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.666666666666667 0.698039215686274 0.768627450980392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="gripper_finger_link1">
+    <inertial>
+      <origin
+        xyz="-0.0664768014576229 -0.00935802658175272 -0.0051260745552444"
+        rpy="0 0 0" />
+      <mass
+        value="0.0497660770918562" />
+      <inertia
+        ixx="1.2010410371065E-05"
+        ixy="-3.49797621632854E-06"
+        ixz="-4.58064933224963E-07"
+        iyy="2.96884930389997E-05"
+        iyz="-6.82171334338101E-08"
+        izz="2.3383291291075E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/gripper_finger_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/gripper_finger_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_finger_joint1"
+    type="prismatic">
+    <origin
+      xyz="0 -0.0033358 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="gripper_finger_link1" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-0.035"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="gripper_finger_link2">
+    <inertial>
+      <origin
+        xyz="-0.0664770562205576 0.0093568231602051 -0.00511437841430202"
+        rpy="0 0 0" />
+      <mass
+        value="0.0497607521240714" />
+      <inertia
+        ixx="1.20078280935529E-05"
+        ixy="3.49800535662907E-06"
+        ixz="-4.57739569305555E-07"
+        iyy="2.96861135251233E-05"
+        iyz="6.62125995682732E-08"
+        izz="2.33830680387907E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/gripper_finger_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://b1/meshes/gripper_finger_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_finger_joint2"
+    type="prismatic">
+    <origin
+      xyz="0 0.0033452 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="gripper_finger_link2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="0.035"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

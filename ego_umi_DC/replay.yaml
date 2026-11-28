@@ -1,0 +1,6 @@
+# 启动面板仅选择目录；回放数据来源在这里配置。
+# lerobot: 最终导出的位姿和 MP4；raw: 未压缩 RGB 和同帧号原始位姿。
+source: lerobot
+# 回放缓存独立存放，不修改采集目录。可删除缓存后重新生成。
+cache_dir: ~/.cache/Ego_and_UMI_dataCollection/replay
+viewer_memory: 4GiB

@@ -1,0 +1,10 @@
+{
+  "destination": "/home/taoqiu/Ego_and_UMI_dataCollection",
+  "copied_files_verified": 495,
+  "original_files_unchanged": 479,
+  "installed_environment_check": "passed",
+  "original_and_new_entry_help": "passed",
+  "native_regression_from_installed_copy": "passed",
+  "existing_recording_replay": "passed",
+  "opened_cameras": false
+}

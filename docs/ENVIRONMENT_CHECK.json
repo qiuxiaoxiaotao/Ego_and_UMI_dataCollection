@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "project": "/home/taoqiu/Ego_and_UMI_dataCollection",
+  "python": "/home/taoqiu/miniconda3/bin/python3",
+  "viewer": "/home/taoqiu/.local/bin/rerun",
+  "rerun_sdk": "0.34.1",
+  "converter_python": "/home/taoqiu/miniconda3/envs/py312/bin/python",
+  "converter_checked": true,
+  "native": "ORB_SLAM3-Cyperstereo/build/cyperstereo_online",
+  "native_libraries": "project-local",
+  "calibrations": {
+    "s200032": {
+      "file": "camera_parameters/cyperstereo_sn_s200032.yaml",
+      "summary": "YAML size: 752x480; VIO target: 15 fps; principal point outside configured size - verify capture resolution and calibration"
+    },
+    "s200086": {
+      "file": "camera_parameters/cyperstereo_sn_s200086.yaml",
+      "summary": "YAML size: 752x480; VIO target: 15 fps; principal point outside configured size - verify capture resolution and calibration"
+    },
+    "s200085": {
+      "file": "camera_parameters/cyperstereo_sn_s200085.yaml",
+      "summary": "YAML size: 752x480; VIO target: 15 fps; principal point outside configured size - verify capture resolution and calibration"
+    }
+  },
+  "gripper_meshes": 3,
+  "trajectory_seconds": 5.0,
+  "recording_output": "/home/taoqiu",
+  "replay_cache": "/home/taoqiu/.cache/Ego_and_UMI_dataCollection/replay",
+  "detected_cameras": [
+    "s200085",
+    "s200086",
+    "s200032"
+  ]
+}

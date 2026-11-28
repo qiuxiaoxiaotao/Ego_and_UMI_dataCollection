@@ -1,0 +1,96 @@
+# 旧版 --attach 的设备绑定，以及启动面板使用的显示参数。
+# 默认启动流程在面板选择 SN，并后台启动头部、左手、右手的 VIO。
+# 位姿单位米、四元数 xyzw；预设模式通过首帧旋转映射到展示世界 Z 向上。
+# 默认使用 preset 中按角色设置的初始位置姿态，不识板；offset 仅用于两个模式都关闭时的旧显示模式。
+# 位姿格式为 T_cw；预设/环境大板模式由发布端稳定坐标后发送，旧显示模式使用 TrackStereo 返回值。
+# 如果上游已正确求逆为相机到世界，则将对应 pose_convention 改为 T_wc。
+# name 使用英文，避免 Rerun 内置字体缺少中文字形而显示方框。
+devices:
+  - serial: s200032
+    role: head
+    calibration: ../camera_parameters/cyperstereo_sn_s200032.yaml
+    name: Head
+    color: [70, 210, 130]
+    offset: [0.0, 1.732, 0.0]
+    pose_endpoint: tcp://127.0.0.1:5555
+    image_endpoint: tcp://127.0.0.1:5556
+    pose_convention: T_cw
+    swap_eyes: false
+  - serial: s200086
+    role: left_hand
+    calibration: ../camera_parameters/cyperstereo_sn_s200086.yaml
+    name: Left Hand
+    color: [75, 155, 255]
+    offset: [-1.0, 0.0, 0.0]
+    pose_endpoint: tcp://127.0.0.1:5565
+    image_endpoint: tcp://127.0.0.1:5566
+    pose_convention: T_cw
+    swap_eyes: false
+  - serial: s200085
+    role: right_hand
+    calibration: ../camera_parameters/cyperstereo_sn_s200085.yaml
+    name: Right Hand
+    color: [255, 165, 60]
+    offset: [1.0, 0.0, 0.0]
+    pose_endpoint: tcp://127.0.0.1:5575
+    image_endpoint: tcp://127.0.0.1:5576
+    pose_convention: T_cw
+    swap_eyes: false
+
+# X 向人体右侧，Y 向前，Z 向上；原点为头部初始轨迹参考点。
+# 75 cm 桌面、40 cm 座面；头戴中心 130 cm，夹爪镜头中心约 96.9 cm。
+# 夹爪握柄底部立放。各角色相机都朝 +Y 并俯视 20°。
+# 四元数是光学相机坐标到展示世界的 xyzw，并非机身 RPY。
+preset:
+  enabled: true
+  head:
+    position_m: [0.0, 0.0, 0.0]
+    quaternion_xyzw: [-0.8191520442889918, 0.0, 0.0, 0.5735764363510462]
+  left_hand:
+    position_m: [-0.25, 0.30, -0.331]
+    quaternion_xyzw: [-0.8191520442889918, 0.0, 0.0, 0.5735764363510462]
+  right_hand:
+    position_m: [0.25, 0.30, -0.331]
+    quaternion_xyzw: [-0.8191520442889918, 0.0, 0.0, 0.5735764363510462]
+
+# 仅用于上肢红线示意，不是实测人体参数，不参与 VIO 或采集位姿计算。
+skeleton:
+  enabled: true
+  shoulder_width_m: 0.44
+  head_to_neck_m: 0.18
+  neck_back_m: 0.04
+  neck_to_shoulder_m: 0.04
+  upper_arm_m: 0.32
+  forearm_m: 0.30
+
+aprilgrid:
+  enabled: false
+  mode: environment_board
+  target: target_env.yaml
+  family: tag36h11  # 实际布局/尺寸/黑边在 target_env.yaml；角色与 SN 由启动面板选择。
+  calibration_size: [1280, 1024]  # 内参对应的原始图像尺寸，非 640x512 显示流尺寸。
+  detection_fps: 5
+  pose_tolerance: 0.067
+  max_result_age: 1.0
+  max_reprojection_error: 2.0  # pixels at calibration_size
+  min_tags: 6
+  confirm_frames: 8
+  confirm_seconds: 1.0
+  confirm_window: 2.0
+  translation_spread_m: 0.03
+  rotation_spread_deg: 3.0
+
+settings:
+  image_fps: 15
+  pose_fps: 30
+  stale_seconds: 1.5
+  status_period: 0.5  # 终端输入错误检查间隔，不显示顶部状态面板
+  queue_capacity: 128
+  chunk_points: 64
+  trajectory_chunks: 128
+  trajectory_seconds: 5.0  # 只显示当前时间之前最近 5 秒的轨迹；不裁减采集数据。
+  axis_length: 0.18
+  viewer_memory: 2GiB
+  server_memory: 256MiB
+  viewer_port: 9876
+  timestamp_endian: little

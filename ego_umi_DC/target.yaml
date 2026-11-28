@@ -1,0 +1,13 @@
+# Gripper strip: one row of three complete tags cut from
+# calib.io_KALIBR_210x297_19x15_22.5.pdf.
+# User confirmed 100% printing. Replace tagSize with the measured
+# outer black-square side in meters if the printout was scaled.
+# tagSpacing is gap / tagSize, not meters. Cropping does not renumber tag IDs.
+target_type: aprilgrid
+tagCols: 3
+tagRows: 1
+tagSize: 0.0225
+tagSpacing: 0.3
+# Viewer extensions: decoded from the supplied PDF, not inferred from its name.
+tagFamily: tag36h11
+tagBorderBits: 2
